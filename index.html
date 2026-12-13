@@ -6,10 +6,13 @@
 
   <title>Moon Nest</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="app_icon.png" />
 
   <meta name="theme-color" content="#100b2e" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Moon Nest" />
+  <link rel="apple-touch-icon" href="app_icon.png" />
 
   <style>
     * {
@@ -200,7 +203,7 @@
       margin-bottom: 8px;
       background-image: url("friends_preview.png");
       background-size: cover;
-      background-position: center 46%;
+      background-position: center center;
       background-repeat: no-repeat;
       background-color: rgba(0, 0, 0, 0.16);
     }
@@ -255,21 +258,22 @@
       margin: 8px 0 14px;
       background-image: url("friends_preview.png");
       background-size: cover;
-      background-position: center 45%;
+      background-position: center center;
       background-repeat: no-repeat;
       background-color: rgba(0, 0, 0, 0.16);
     }
 
     .friend-card {
-      display: grid;
-      grid-template-columns: 96px 1fr;
-      gap: 14px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      gap: 10px;
       margin: 12px 0;
       padding: 14px;
       border-radius: 24px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.13);
+      text-align: center;
     }
 
     .friend-avatar {
@@ -405,6 +409,23 @@
       font-weight: 950;
       text-align: center;
       color: #fff7bd;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #fff6b8;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -663,6 +684,9 @@
         video.pause();
       });
 
+      stopBreathing();
+      stopSound();
+
       updateStars();
       window.scrollTo(0, 0);
     }
@@ -737,10 +761,25 @@
       updateStars();
     }
 
-    function startBreathing() {
+    function stopBreathing() {
       clearTimeout(timerOne);
       clearTimeout(timerTwo);
       clearTimeout(timerThree);
+
+      const circle = document.getElementById("breathCircle");
+      const text = document.getElementById("breathText");
+
+      if (circle) {
+        circle.classList.remove("big");
+      }
+
+      if (text) {
+        text.textContent = "Ready?";
+      }
+    }
+
+    function startBreathing() {
+      stopBreathing();
 
       const circle = document.getElementById("breathCircle");
       const text = document.getElementById("breathText");
@@ -854,6 +893,10 @@
 
       loadRoutine();
       updateStars();
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
     });
   </script>
 </body>

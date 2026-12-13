@@ -1,4 +1,4 @@
-const CACHE_NAME = "moon-nest-v2";
+const CACHE_NAME = "moon-nest-v3";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -6,6 +6,9 @@ const APP_FILES = [
   "./app_icon.png",
   "./home_hero.png",
   "./luna_upload.png",
+  "./luna.png",
+  "./fable.png",
+  "./twinkle.png",
   "./friends_preview.png",
   "./icon_breathing.png",
   "./icon_sounds.png",

@@ -251,25 +251,13 @@
       font-size: 22px;
     }
 
-    .friends-banner {
-      width: 100%;
-      height: 185px;
-      border-radius: 24px;
-      margin: 8px 0 14px;
-      background-image: url("friends_preview.png");
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-color: rgba(0, 0, 0, 0.16);
-    }
-
     .friend-card {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      margin: 12px 0;
-      padding: 14px;
+      gap: 8px;
+      margin: 16px 0;
+      padding: 18px;
       border-radius: 24px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.13);
@@ -277,28 +265,12 @@
     }
 
     .friend-avatar {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      background-image: url("friends_preview.png");
-      background-repeat: no-repeat;
-      background-color: rgba(0, 0, 0, 0.16);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
-    }
-
-    .avatar-luna {
-      background-size: 305% auto;
-      background-position: 0% 58%;
-    }
-
-    .avatar-fable {
-      background-size: 305% auto;
-      background-position: 50% 58%;
-    }
-
-    .avatar-twinkle {
-      background-size: 305% auto;
-      background-position: 100% 58%;
+      display: block;
+      width: min(100%, 300px);
+      height: 280px;
+      object-fit: contain;
+      border-radius: 22px;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.28));
     }
 
     .friend-card h3 {
@@ -588,10 +560,8 @@
         <h2>Bedtime Friends</h2>
       </header>
 
-      <div class="friends-banner"></div>
-
       <div class="friend-card">
-        <div class="friend-avatar avatar-luna"></div>
+        <img class="friend-avatar" src="luna.png" alt="Luna, a sleepy dog curled up on a moon" />
         <div>
           <h3>Luna</h3>
           <p>The sleepy puppy who helps children feel safe and ready for bed.</p>
@@ -599,7 +569,7 @@
       </div>
 
       <div class="friend-card">
-        <div class="friend-avatar avatar-fable"></div>
+        <img class="friend-avatar" src="fable.png" alt="Fable, a gentle fox wearing a purple nightcap" />
         <div>
           <h3>Fable</h3>
           <p>The gentle fox who brings soft bedtime stories and quiet imagination.</p>
@@ -607,7 +577,7 @@
       </div>
 
       <div class="friend-card">
-        <div class="friend-avatar avatar-twinkle"></div>
+        <img class="friend-avatar" src="twinkle.png" alt="Twinkle, a glowing purple butterfly" />
         <div>
           <h3>Twinkle</h3>
           <p>The glowing butterfly who reminds children to breathe, relax and dream.</p>
